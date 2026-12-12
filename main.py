@@ -1,10 +1,19 @@
-"""The instant noodle packet's one-line Yelp review of its owner.
+"""The instant noodle packet's one-line Yelp review of its owner (v2).
 
-One scene, one payoff: a packet bought for guests discovers at 2:11 a.m.
-there are no guests -- only yesterday's hoodie, one sock, 47 tabs, and a
-whispered plea not to tell the rice cooker. The review is modelled as its
-Yelp parts and rendered once, with the one-line / length gate checked
-before anything is written to /output/entry.txt.
+Revision decision, re-judged in swapped order against the brief's criteria
+(Yelp + star first, packet first person, that night's detail, fresh angle,
+one payoff): the expiry/sink finalist stacks three gags and risks the
+one-payoff criterion; the last-of-the-12-pack finalist sits in the crowded
+emergency lane; the teeth/spacebar finalist leans on the brief's own
+essay-due-at-nine example. The bought-for-guests line still wins on every
+criterion in order -- the setup sells the wrong reading (a packet kept for
+company), the scene pins that particular night (2:11, yesterday's hoodie,
+one sock, 47 tabs), and the funniest clause arrives as a consequence of
+the whispered plea rather than a second joke: the rice cooker already
+knows. So v2 keeps the line word for word and only rebuilds the program
+around it, modelling the scene as arrival + evidence so each Yelp part is
+named, with the one-line / length gate checked before anything is
+written to /output/entry.txt.
 """
 
 import os
@@ -18,14 +27,15 @@ class Review:
 
     rating: str
     setup: str
-    scene: str
+    arrival: str
+    evidence: str
     plea: str
     verdict: str
 
     def render(self) -> str:
         line = (
-            f"{self.rating}: {self.setup}. {self.scene}, "
-            f"whispering '{self.plea}.' {self.verdict}"
+            f"{self.rating}: {self.setup}. {self.arrival} \u2014 "
+            f"{self.evidence}, whispering '{self.plea}.' {self.verdict}"
         )
         assert "\n" not in line, "entry must be a single line"
         assert 1 <= len(line) <= 199, f"entry is {len(line)} characters"
@@ -35,10 +45,8 @@ class Review:
 REVIEW = Review(
     rating="One star",
     setup="I was bought for guests",
-    scene=(
-        "At 2:11 there were no guests \u2014 just him in yesterday's "
-        "hoodie and one sock, 47 tabs open"
-    ),
+    arrival="At 2:11 there were no guests",
+    evidence="just him in yesterday's hoodie and one sock, 47 tabs open",
     plea="don't tell the rice cooker",
     verdict="I won't. It knows.",
 )
